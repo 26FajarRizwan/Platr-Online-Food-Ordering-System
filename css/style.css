@@ -308,8 +308,10 @@ img { max-width: 100%; }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   min-height: var(--tap);
+  margin: 0;
+  padding: 0;
   color: var(--text);
   font-size: 1.375rem;
   font-weight: 700;
@@ -317,8 +319,23 @@ img { max-width: 100%; }
   text-decoration: none;
 }
 
-.brand:hover { color: var(--text); }
-.brand svg { width: 28px; height: 28px; flex: none; }
+.brand:hover,
+.brand:focus { color: var(--text); }
+
+/* Fork-and-spoon mark. It takes its colour from "color", so one SVG works
+   in crimson on light surfaces and in white on crimson ones. */
+.brand-mark {
+  flex: none;
+  width: auto;
+  height: 26px;
+  color: var(--brand);
+}
+
+.brand-lg { gap: 8px; font-size: 1.75rem; }
+.brand-lg .brand-mark { height: 32px; }
+
+.on-crimson,
+.on-crimson .brand-mark { color: var(--surface); }
 
 .site-header .nav-link {
   display: flex;
@@ -1102,7 +1119,9 @@ img { max-width: 100%; }
   padding-top: 44px;
 }
 
-.auth-grid > div > p { color: var(--text-muted); }
+.auth-head { margin-bottom: 20px; text-align: center; }
+.auth-head h1 { margin: 6px 0 4px; font-size: 1.5rem; }
+.auth-head p { max-width: none; margin: 0; color: var(--text-muted); }
 
 .auth-aside {
   padding-left: 40px;
@@ -1278,6 +1297,7 @@ body.chat-locked { overflow: hidden; }
   color: var(--surface);
 }
 
+.chat-head .brand-mark { margin-right: 8px; }
 .chat-head > div { flex: 1; min-width: 0; }
 .chat-head h2 { margin: 0; color: var(--surface); font-size: 1rem; letter-spacing: 0; }
 .chat-head p { margin: 0; font-size: 0.8125rem; }

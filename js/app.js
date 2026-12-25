@@ -26,6 +26,11 @@
     flash: 'platr.flash'
   };
 
+  /* Same fork-and-spoon mark as in the page header */
+  var LOGO_MARK = '<svg class="brand-mark" viewBox="3.5 2 21 24" fill="currentColor" aria-hidden="true" focusable="false">' +
+    '<path d="M4.5 2a1 1 0 0 1 1 1v6.5H7V3a1 1 0 0 1 2 0v6.5h1.5V3a1 1 0 0 1 2 0v8a4.5 4.5 0 0 1-3.1 4.28v9.32a1.4 1.4 0 0 1-2.8 0v-9.32A4.5 4.5 0 0 1 3.5 11V3a1 1 0 0 1 1-1z"/>' +
+    '<path d="M20 2c2.6 0 4.5 2.8 4.5 6.2 0 3-1.3 5.2-3.1 6v10.4a1.4 1.4 0 0 1-2.8 0V14.2c-1.8-.8-3.1-3-3.1-6C15.5 4.8 17.4 2 20 2z"/></svg>';
+
   var DEMO = { name: 'Sana Malik', email: 'demo@platr.pk', phone: '03000000104', password: 'Platr123' };
 
   /* 1. Helpers ------------------------------------------------------------- */
@@ -1491,7 +1496,7 @@
         : '<button type="button" class="btn-icon js-chat-full" aria-label="Open chat in full screen"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></button>';
       var $view = $(
         '<section class="chat chat-' + kind + '" id="' + id + '" aria-labelledby="' + id + '-title">' +
-          '<header class="chat-head"><div><h2 id="' + id + '-title">Platr help</h2><p>Automated replies</p></div>' + button + '</header>' +
+          '<header class="chat-head on-crimson">' + LOGO_MARK + '<div><h2 id="' + id + '-title">Platr help</h2><p>Automated replies</p></div>' + button + '</header>' +
           '<div class="chat-log" role="log" aria-live="polite" aria-label="Chat messages" tabindex="0"></div>' +
           '<div class="chat-chips" role="group" aria-label="Quick questions"></div>' +
           '<form class="chat-form" autocomplete="off">' +
