@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart and checkout | Platr</title>
+  <meta name="description" content="Review your cart, add a promo code and enter your delivery address.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='14' fill='%23C0392B'/%3E%3Ccircle cx='14' cy='14' r='8' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cart">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="Platr home">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#C0392B"/><circle cx="14" cy="14" r="8" fill="none" stroke="#FFFFFF" stroke-width="2"/></svg>
+          Platr
+        </a>
+        <div class="d-flex align-items-center gap-2 order-lg-2">
+          <a class="btn btn-plain cart-link js-cart-link" href="cart.html" aria-label="Cart, empty" aria-current="page">
+            <i class="bi bi-cart3" aria-hidden="true"></i>
+            <span>Cart</span>
+            <span class="cart-count js-cart-count" hidden>0</span>
+          </a>
+          <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
+            <i class="bi bi-list" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="collapse navbar-collapse order-lg-1 ms-lg-4" id="mainNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+            <li class="nav-item"><a class="nav-link" href="tracking.html">Track order</a></li>
+            <li class="nav-item"><a class="nav-link" href="support.html">Support</a></li>
+          </ul>
+          <div class="nav-actions d-flex flex-wrap align-items-center gap-2 me-lg-2">
+            <a class="nav-link js-guest" href="login.html">Log in</a>
+            <a class="nav-link js-guest" href="register.html">Sign up</a>
+            <a class="nav-link js-user" href="dashboard.html" hidden>Dashboard</a>
+            <button type="button" class="btn btn-text js-user js-logout" hidden>Log out</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <div class="page-head">
+        <h1>Cart and checkout</h1>
+        <p id="cartIntro"></p>
+      </div>
+
+      <div class="empty" id="cartEmpty" hidden>
+        <h2 id="emptyHeading" tabindex="-1">Your cart is empty</h2>
+        <p>Add something from the menu and it will show up here.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="menu.html">Browse the menu</a>
+          <a class="btn btn-plain" href="tracking.html">Track an order</a>
+        </div>
+      </div>
+
+      <div class="checkout-grid" id="cartFilled" hidden>
+        <div>
+          <section class="panel" aria-labelledby="cartHeading">
+            <h2 id="cartHeading" tabindex="-1">Your items</h2>
+            <ul class="cart-list" id="cartList"></ul>
+          </section>
+
+          <section class="panel" aria-labelledby="deliveryHeading">
+            <h2 id="deliveryHeading">Delivery details</h2>
+            <form id="checkoutForm" novalidate>
+              <div class="field" id="savedAddressField" hidden>
+                <label class="form-label" for="savedAddress">Use a saved address</label>
+                <select class="form-select" id="savedAddress">
+                  <option value="">Enter a new address</option>
+                </select>
+              </div>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="field">
+                    <label class="form-label" for="fullName">Full name</label>
+                    <input class="form-control" type="text" id="fullName" name="fullName" autocomplete="name">
+                    <p class="field-error" id="fullName-error"></p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="field">
+                    <label class="form-label" for="phone">Mobile number</label>
+                    <input class="form-control" type="tel" id="phone" name="phone" aria-describedby="phone-hint" autocomplete="tel-national" inputmode="tel" maxlength="14">
+                    <p class="field-hint" id="phone-hint">Format: 03XXXXXXXXX</p>
+                    <p class="field-error" id="phone-error"></p>
+                  </div>
+                </div>
+                <div class="col-md-5">
+                  <div class="field">
+                    <label class="form-label" for="area">Delivery area</label>
+                    <select class="form-select" id="area" name="area">
+                      <option value="">Choose an area</option>
+                    </select>
+                    <p class="field-error" id="area-error"></p>
+                  </div>
+                </div>
+                <div class="col-md-7">
+                  <div class="field">
+                    <label class="form-label" for="address">House and street</label>
+                    <input class="form-control" type="text" id="address" name="address" aria-describedby="address-hint" autocomplete="street-address">
+                    <p class="field-hint" id="address-hint">For example: House 41, Street 9, Block C</p>
+                    <p class="field-error" id="address-error"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label class="form-label" for="notes">Note for the rider <span class="optional">(optional)</span></label>
+                <input class="form-control" type="text" id="notes" name="notes" maxlength="140">
+                <p class="field-error" id="notes-error"></p>
+              </div>
+              <div class="form-check mb-3" id="saveAddressField" hidden>
+                <input class="form-check-input" type="checkbox" id="saveAddress">
+                <label class="form-check-label" for="saveAddress">Save this address to my account</label>
+              </div>
+              <fieldset class="pay-options">
+                <legend>Payment</legend>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="payment" id="payCash" value="Cash on delivery" checked>
+                  <label class="form-check-label" for="payCash">Cash on delivery</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="payment" id="payCard" value="Card on delivery">
+                  <label class="form-check-label" for="payCard">Card on delivery (the rider brings a card machine)</label>
+                </div>
+              </fieldset>
+            </form>
+          </section>
+        </div>
+
+        <aside class="panel summary" aria-labelledby="summaryHeading">
+          <h2 id="summaryHeading">Order summary</h2>
+          <div class="promo-form">
+            <form id="promoForm" novalidate>
+              <div id="promoEntry">
+                <label class="form-label" for="promoCode">Promo code</label>
+                <div class="search-row">
+                  <input class="form-control" type="text" id="promoCode" placeholder="PLATR10" autocomplete="off" autocapitalize="characters" aria-describedby="promoMessage">
+                  <button type="submit" class="btn btn-plain">Apply</button>
+                </div>
+              </div>
+            </form>
+            <div class="d-flex align-items-center justify-content-between" id="promoApplied" hidden>
+              <strong id="promoAppliedText"></strong>
+              <button type="button" class="btn btn-text" id="promoRemove" aria-label="Remove promo code">Remove</button>
+            </div>
+            <p class="promo-message" id="promoMessage" aria-live="polite"></p>
+          </div>
+          <dl class="totals" id="summaryTotals" aria-live="polite"></dl>
+          <button type="submit" form="checkoutForm" class="btn btn-primary w-100 mt-3" id="placeOrder">Place order</button>
+          <p class="field-hint">You can cancel until the kitchen starts preparing your food.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="confirmTitle">Order placed</h2>
+            <button type="button" class="btn-icon" data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+          </div>
+          <div class="modal-body">
+            <p class="mb-0">Your order ID is</p>
+            <p class="confirm-id" id="confirmId"></p>
+            <dl class="facts" id="confirmFacts"></dl>
+          </div>
+          <div class="modal-footer">
+            <a class="btn btn-plain" href="menu.html">Back to menu</a>
+            <a class="btn btn-primary" id="confirmTrack" href="tracking.html">Track order</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-12 col-lg-5">
+          <a class="brand" href="index.html" aria-label="Platr home">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#C0392B"/><circle cx="14" cy="14" r="8" fill="none" stroke="#FFFFFF" stroke-width="2"/></svg>
+            Platr
+          </a>
+          <p class="text-muted-2 mb-0">Food delivery in Lahore.<br>Open 11 am to 1 am, every day.<br>Call us on 042 0000 0104.</p>
+        </div>
+        <div class="col-6 col-sm-4 col-lg-2">
+          <h2>Order</h2>
+          <ul>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="tracking.html">Track order</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-sm-4 col-lg-2">
+          <h2>Account</h2>
+          <ul>
+            <li><a href="login.html">Log in</a></li>
+            <li><a href="register.html">Sign up</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-sm-4 col-lg-3">
+          <h2>Help</h2>
+          <ul>
+            <li><a href="support.html#faq">Common questions</a></li>
+            <li><a href="support.html#contact">Contact support</a></li>
+            <li><a href="support.html#chatPanel">Chatbot</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <p>© 2026 Platr. HCI semester project by Group 2, BSCS 5th Semester, Lahore Garrison University.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

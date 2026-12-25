@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | Platr</title>
+  <meta name="description" content="Log in to your Platr account to see past orders and saved addresses.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='14' fill='%23C0392B'/%3E%3Ccircle cx='14' cy='14' r='8' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="Platr home">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#C0392B"/><circle cx="14" cy="14" r="8" fill="none" stroke="#FFFFFF" stroke-width="2"/></svg>
+          Platr
+        </a>
+        <div class="d-flex align-items-center gap-2 order-lg-2">
+          <a class="btn btn-plain cart-link js-cart-link" href="cart.html" aria-label="Cart, empty">
+            <i class="bi bi-cart3" aria-hidden="true"></i>
+            <span>Cart</span>
+            <span class="cart-count js-cart-count" hidden>0</span>
+          </a>
+          <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
+            <i class="bi bi-list" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="collapse navbar-collapse order-lg-1 ms-lg-4" id="mainNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+            <li class="nav-item"><a class="nav-link" href="tracking.html">Track order</a></li>
+            <li class="nav-item"><a class="nav-link" href="support.html">Support</a></li>
+          </ul>
+          <div class="nav-actions d-flex flex-wrap align-items-center gap-2 me-lg-2">
+            <a class="nav-link js-guest" href="login.html" aria-current="page">Log in</a>
+            <a class="nav-link js-guest" href="register.html">Sign up</a>
+            <a class="nav-link js-user" href="dashboard.html" hidden>Dashboard</a>
+            <button type="button" class="btn btn-text js-user js-logout" hidden>Log out</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="container auth-grid">
+      <div>
+        <h1>Log in</h1>
+        <p>New here? <a href="register.html">Create an account</a></p>
+        <div id="formNotice" role="alert"></div>
+        <form class="panel" id="loginForm" novalidate>
+          <div class="field">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-control" type="email" id="email" name="email" autocomplete="email">
+            <p class="field-error" id="email-error"></p>
+          </div>
+          <div class="field">
+            <label class="form-label" for="password">Password</label>
+            <div class="password-wrap">
+              <input class="form-control" type="password" id="password" name="password" autocomplete="current-password">
+              <button type="button" class="btn-icon js-toggle-password" aria-controls="password" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+            </div>
+            <p class="field-error" id="password-error"></p>
+          </div>
+          <div class="form-row-between">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="remember">
+              <label class="form-check-label" for="remember">Remember me</label>
+            </div>
+            <a class="btn btn-text" href="support.html#contact">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary w-100" id="loginButton">Log in</button>
+        </form>
+      </div>
+      <aside class="auth-aside" aria-label="About accounts">
+        <h2>What an account is for</h2>
+        <ul>
+          <li>See all your past orders in one place</li>
+          <li>Reorder a meal with one tap</li>
+          <li>Save addresses so checkout is shorter</li>
+        </ul>
+        <div class="panel">
+          <h2>Try the demo account</h2>
+          <p class="mb-3">Email <strong>demo@platr.pk</strong><br>Password <strong>Platr123</strong></p>
+          <button type="button" class="btn btn-plain" id="fillDemo">Fill in for me</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-12 col-lg-5">
+          <a class="brand" href="index.html" aria-label="Platr home">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#C0392B"/><circle cx="14" cy="14" r="8" fill="none" stroke="#FFFFFF" stroke-width="2"/></svg>
+            Platr
+          </a>
+          <p class="text-muted-2 mb-0">Food delivery in Lahore.<br>Open 11 am to 1 am, every day.<br>Call us on 042 0000 0104.</p>
+        </div>
+        <div class="col-6 col-sm-4 col-lg-2">
+          <h2>Order</h2>
+          <ul>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="tracking.html">Track order</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-sm-4 col-lg-2">
+          <h2>Account</h2>
+          <ul>
+            <li><a href="login.html">Log in</a></li>
+            <li><a href="register.html">Sign up</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-sm-4 col-lg-3">
+          <h2>Help</h2>
+          <ul>
+            <li><a href="support.html#faq">Common questions</a></li>
+            <li><a href="support.html#contact">Contact support</a></li>
+            <li><a href="support.html#chatPanel">Chatbot</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <p>© 2026 Platr. HCI semester project by Group 2, BSCS 5th Semester, Lahore Garrison University.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
