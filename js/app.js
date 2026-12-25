@@ -498,6 +498,27 @@
     }
   }
 
+  /* A field loses focus when the mouse is pressed, before the click is complete.
+     Showing an error at that moment moves the button away and the click is lost,
+     so work that changes the layout waits until the mouse is released. */
+  var mouseIsDown = false;
+  var afterRelease = [];
+
+  document.addEventListener('mousedown', function () { mouseIsDown = true; }, true);
+  ['mouseup', 'dragend'].forEach(function (name) {
+    document.addEventListener(name, function () {
+      mouseIsDown = false;
+      // The timeout lets the click event run first.
+      setTimeout(function () {
+        afterRelease.splice(0).forEach(function (task) { task(); });
+      }, 0);
+    }, true);
+  });
+
+  function whenMouseReleased(task) {
+    if (mouseIsDown) { afterRelease.push(task); } else { task(); }
+  }
+
   /* rules: { inputId: [[testFunction, message], ...] }
      Fields are checked on submit and when the user leaves a filled field.
      Once a field shows an error it re-checks on every keystroke. */
@@ -513,12 +534,16 @@
 
     $.each(rules, function (id) {
       $('#' + id)
-        .on('blur', function () { if ($(this).val()) { check(id); } })
+        .on('blur', function () {
+          var $input = $(this);
+          whenMouseReleased(function () { if ($input.val()) { check(id); } });
+        })
         .on('input change', function () { if ($(this).hasClass('is-invalid')) { check(id); } });
     });
 
     $form.on('submit', function (event) {
       event.preventDefault();
+      afterRelease.length = 0; // every field is checked here anyway
       var bad = Object.keys(rules).filter(function (id) { return !check(id); });
       if (bad.length) {
         $('#' + bad[0]).trigger('focus');
